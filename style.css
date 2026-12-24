@@ -1,0 +1,487 @@
+/* ===================== BASE / CONTAINER ===================== */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #E9DBDB;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  overflow: hidden;
+}
+
+#physics-container {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ===================== STICKY PROJECT HEADER ===================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(4rem, 1fr) minmax(0, 6fr) minmax(4rem, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 250px;
+  padding: 1rem 1.5vw;
+  border-bottom: 1px solid rgba(25, 25, 25, 0.22);
+  background: rgba(233, 219, 219, 0.76);
+  color: #202020;
+  backdrop-filter: blur(4px);
+}
+
+.header-index,
+.header-top {
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(1.2rem, 3.2vw, 3.8rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.header-index {
+  position: absolute;
+  top: 1rem;
+  left: 1.5vw;
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+
+.header-center {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem clamp(2.5rem, 7vw, 6rem) 0.5rem;
+}
+
+.header-center p {
+  margin: 0;
+  font-size: clamp(0.58rem, 1.1vw, 1.45rem);
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+.header-center h1 {
+  margin: 0.42rem 0 0;
+  font-size: clamp(1.5rem, 4.15vw, 5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.header-center .header-subline {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0.8rem auto 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.header-top {
+  justify-self: end;
+}
+
+.header-top span {
+  display: inline-block;
+  margin-left: 0.08em;
+  transform: translateY(-0.18em);
+  font-size: 0.65em;
+}
+
+.header-index:hover,
+.header-top:hover,
+.header-index:focus-visible,
+.header-top:focus-visible {
+  opacity: 0.58;
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    grid-template-columns: minmax(2rem, 1fr) minmax(0, 8fr) minmax(2rem, 1fr);
+    min-height: 220px;
+    height: clamp(220px, 32svh, 270px);
+    padding: 0.8rem 0.8rem 1rem;
+  }
+
+  .header-index {
+    top: 0.8rem;
+    left: 0.8rem;
+  }
+
+  .header-center p {
+    font-size: 0.46rem;
+  }
+
+  .header-center {
+    padding: 3.5rem 2.5rem 0.5rem;
+  }
+
+  .header-center h1 {
+    font-size: clamp(1rem, 5vw, 2rem);
+    white-space: normal;
+  }
+
+  .header-center .header-subline {
+    max-width: 34rem;
+    margin-top: 0.55rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+}
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('https://c-p.rmcdn.net/5fcb8cb7333e1d00c3e8bd52/3366588/upload-0a220bbd-7883-41ad-b62f-63b330ff6a39.gif');
+  background-repeat: repeat;
+  opacity: 0.08; /* Adjust this number (0.01 to 0.99) to control visibility */
+  pointer-events: none; /* Allows visitors to click buttons underneath */
+  z-index: 9999; /* Keeps the grain on top of all layers */
+}
+
+
+canvas {
+  display: block;
+  cursor: pointer;
+  filter: grayscale(1);
+}
+
+/* ===================== BIO OVERLAY (DOM modal) ===================== */
+.bio-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  background: #e9dbdb;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 30;
+  overflow: auto;
+}
+
+.bio-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.index-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  overflow-y: auto;
+  background: #e9dbdb;
+  color: #202020;
+}
+
+.index-overlay.active {
+  display: block;
+}
+
+.index-panel {
+  min-height: 100%;
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.index-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(25, 25, 25, 0.25);
+}
+
+.index-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.index-heading h2 {
+  margin: 0;
+  color: #396e56;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.index-close {
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.index-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding: 2rem 0;
+}
+
+.index-group h3 {
+  margin: 0 0 0.75rem;
+  color: #396e56;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+}
+
+.index-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-group li + li {
+  margin-top: 0.35rem;
+}
+
+.index-group a {
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.index-group a:hover,
+.index-group a:focus-visible {
+  color: #396e56;
+}
+
+@media (max-width: 900px) {
+  .index-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .index-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+}
+
+.bio-card {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+  color: #202020;
+  transform: translateY(18px);
+  transition: transform 0.25s ease;
+}
+
+.bio-overlay.active .bio-card {
+  transform: translateY(0);
+}
+
+.bio-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 54%;
+}
+
+.bio-card h2 {
+  margin: 0;
+  color: #396e56;
+  font-size: clamp(3.4rem, 10vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.bio-dates,
+.bio-role {
+  margin: 1.25rem 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 3vw, 3rem);
+  line-height: 1;
+}
+
+.bio-role {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.bio-image {
+  position: absolute;
+  top: clamp(2rem, 5vw, 4rem);
+  right: clamp(1.5rem, 12vw, 12rem);
+  width: clamp(8rem, 18vw, 16.67rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.bio-card > #bio-text {
+  max-width: 96rem;
+  margin: clamp(4rem, 12vw, 10rem) 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.bio-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: #202020;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.bio-close:hover,
+.bio-close:focus-visible {
+  background: rgba(57, 110, 86, 0.12);
+  color: #396e56;
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .bio-card {
+    min-height: 100%;
+    padding: 3.5rem 1.25rem 2rem;
+  }
+
+  .bio-heading {
+    max-width: 100%;
+  }
+
+  .bio-card h2 {
+    max-width: calc(100% - 3.5rem);
+    font-size: clamp(2.4rem, 13vw, 5rem);
+    line-height: 0.88;
+  }
+
+  .bio-image {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: block;
+    width: min(46.67vw, 12rem);
+    margin: 2rem auto 0;
+  }
+
+  .bio-card > #bio-text {
+    margin-top: 2rem;
+    font-size: clamp(1.05rem, 4.8vw, 1.35rem);
+    line-height: 1.25;
+  }
+
+  .bio-dates,
+  .bio-role {
+    margin-top: 0.75rem;
+    font-size: clamp(1rem, 5vw, 1.35rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    height: clamp(200px, 28svh, 238px);
+  }
+
+  .header-center {
+    padding: 3.1rem 1rem 0.35rem;
+  }
+
+  .header-center .header-subline {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .index-panel {
+    padding: 1.25rem;
+  }
+
+  .index-heading h2 {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-header {
+    min-height: 150px;
+    height: 150px;
+  }
+
+  .header-center {
+    padding: 2.5rem 4rem 0.35rem;
+  }
+
+  .header-center h1 {
+    font-size: clamp(1.4rem, 5vh, 2.2rem);
+  }
+
+  .header-center .header-subline {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-overlay,
+  .bio-card,
+  .bio-close,
+  .header-index,
+  .header-top {
+    transition: none;
+  }
+}
