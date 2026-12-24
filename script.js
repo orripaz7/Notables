@@ -213,15 +213,7 @@
 
   // ---- Circular image bodies ----
   const figureNames = Object.keys(bios);
-
-  function getButtonRadius() {
-    if (width <= 480) return 44;
-    if (width <= 760) return 56;
-    if (width <= 1024) return 64;
-    return 72;
-  }
-
-  let buttonRadius = getButtonRadius();
+  const buttonRadius = 72;
 
   function imageFileFor(name) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -381,17 +373,8 @@
 
     if (newWidth === width && newHeight === height) return;
 
-    const previousRadius = buttonRadius;
     width = newWidth;
     height = newHeight;
-    buttonRadius = getButtonRadius();
-
-    if (buttonRadius !== previousRadius) {
-      const scale = buttonRadius / previousRadius;
-      Composite.allBodies(engine.world).forEach((body) => {
-        if (!body.isStatic) Body.scale(body, scale, scale);
-      });
-    }
 
     render.canvas.width = width;
     render.canvas.height = height;

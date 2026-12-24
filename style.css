@@ -4,21 +4,16 @@
 html, body {
   margin: 0;
   padding: 0;
-  width: 100%;
-  min-height: 100%;
+  height: 100%;
   background: #E9DBDB;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-}
-
-body {
-  overflow: hidden;
+  
 }
 
 #physics-container {
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 100svh;
+  height: 100%;
+  min-height: 100vh;
   position: relative;
   overflow: hidden;
   background: transparent;
@@ -127,8 +122,7 @@ body {
 @media (max-width: 700px) {
   .site-header {
     grid-template-columns: minmax(2rem, 1fr) minmax(0, 8fr) minmax(2rem, 1fr);
-    min-height: 220px;
-    height: clamp(220px, 32svh, 270px);
+    min-height: 270px;
     padding: 0.8rem 0.8rem 1rem;
   }
 
@@ -390,19 +384,12 @@ canvas {
 }
 
 @media (max-width: 700px) {
-  .bio-card {
-    min-height: 100%;
-    padding: 3.5rem 1.25rem 2rem;
-  }
-
   .bio-heading {
     max-width: 100%;
   }
 
   .bio-card h2 {
-    max-width: calc(100% - 3.5rem);
-    font-size: clamp(2.4rem, 13vw, 5rem);
-    line-height: 0.88;
+    font-size: clamp(3rem, 16vw, 6rem);
   }
 
   .bio-image {
@@ -415,73 +402,6 @@ canvas {
   }
 
   .bio-card > #bio-text {
-    margin-top: 2rem;
-    font-size: clamp(1.05rem, 4.8vw, 1.35rem);
-    line-height: 1.25;
-  }
-
-  .bio-dates,
-  .bio-role {
-    margin-top: 0.75rem;
-    font-size: clamp(1rem, 5vw, 1.35rem);
-  }
-}
-
-@media (max-width: 480px) {
-  .site-header {
-    height: clamp(200px, 28svh, 238px);
-  }
-
-  .header-center {
-    padding: 3.1rem 1rem 0.35rem;
-  }
-
-  .header-center .header-subline {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-  }
-
-  .index-panel {
-    padding: 1.25rem;
-  }
-
-  .index-heading h2 {
-    font-size: 3.5rem;
-  }
-}
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .site-header {
-    min-height: 150px;
-    height: 150px;
-  }
-
-  .header-center {
-    padding: 2.5rem 4rem 0.35rem;
-  }
-
-  .header-center h1 {
-    font-size: clamp(1.4rem, 5vh, 2.2rem);
-  }
-
-  .header-center .header-subline {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bio-overlay,
-  .bio-card,
-  .bio-close,
-  .header-index,
-  .header-top {
-    transition: none;
+    margin-top: 3rem;
   }
 }
