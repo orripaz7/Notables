@@ -24,7 +24,7 @@
     
     'Freud': `Born on May 6, 1856, in Freiberg, Austrian Empire (now the Czech Republic), Sigmund Freud grew up in a Galician Jewish family and went on to pioneer psychoanalysis. Though strictly secular, Freud viewed his status as a cultural outsider as essential to his willingness to challenge societal taboos and map the unconscious mind. He spent his days in Vienna smoking 20 cigars, surrounding himself with thousands of ancient Egyptian artifacts, and briefly promoting cocaine as a miracle cure before fleeing the Nazi annexation for London in 1938. "Out of your vulnerabilities will come your strength."`,
     
-    'Kafka': `orn on July 3, 1883, in Prague, Franz Kafka grew up in a German-speaking Jewish family and lived a life shaped by alienation from both Czech and German communities. He spent his days working as an exceptionally detailed insurance clerk and his nights crafting surreal modernist masterpieces about existential dread, bureaucracy, and men turning into giant insects. Later in life, he immersed himself in Yiddish theater and Hebrew studies, eventually instructing his close friend Max Brod to burn all his unpublished manuscripts upon his death—an order Brod thankfully ignored. "A book must be the axe for the frozen sea within us.",`,
+    'Kafka': `Born on July 3, 1883, in Prague, Franz Kafka grew up in a German-speaking Jewish family and lived a life shaped by alienation from both Czech and German communities. He spent his days working as an exceptionally detailed insurance clerk and his nights crafting surreal modernist masterpieces about existential dread, bureaucracy, and men turning into giant insects. Later in life, he immersed himself in Yiddish theater and Hebrew studies, eventually instructing his close friend Max Brod to burn all his unpublished manuscripts upon his death—an order Brod thankfully ignored. "A book must be the axe for the frozen sea within us.",`,
     
     'Hannah Arendt': `Born on October 14, 1906, in Hanover, Germany, Hannah Arendt was raised in a secular German-Jewish family and became one of the twentieth century’s premier political theorists. Arrested by the Gestapo in 1933 for investigating anti-Semitic propaganda, she escaped to France and later the United States, where she wrote extensively on power, authority, and totalitarianism. While covering the 1961 trial of Nazi war criminal Adolf Eichmann, she coined the famous phrase "the banality of evil," sparking a ferocious debate across the global Jewish community about the nature of moral failure in bureaucratic systems. "There are no dangerous thoughts; thinking itself is dangerous."`,
     
@@ -214,7 +214,7 @@
   // ---- Circular image bodies ----
   const figureNames = Object.keys(bios);
   const desktopButtonRadius = 72;
-  const mobileButtonRadius = 34;
+  const mobileButtonRadius = 26;
   let buttonRadius = width <= 700 ? mobileButtonRadius : desktopButtonRadius;
 
   function imageFileFor(name) {

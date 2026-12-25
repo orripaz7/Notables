@@ -386,6 +386,7 @@ canvas {
 @media (max-width: 700px) {
   .bio-heading {
     max-width: 100%;
+    padding-top: 3rem;
   }
 
   .bio-card h2 {
