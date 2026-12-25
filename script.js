@@ -213,7 +213,9 @@
 
   // ---- Circular image bodies ----
   const figureNames = Object.keys(bios);
-  const buttonRadius = 72;
+  const desktopButtonRadius = 72;
+  const mobileButtonRadius = 34;
+  let buttonRadius = width <= 700 ? mobileButtonRadius : desktopButtonRadius;
 
   function imageFileFor(name) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -372,6 +374,13 @@
     const newHeight = container.clientHeight;
 
     if (newWidth === width && newHeight === height) return;
+
+    const newButtonRadius = newWidth <= 700 ? mobileButtonRadius : desktopButtonRadius;
+    if (newButtonRadius !== buttonRadius) {
+      const scale = newButtonRadius / buttonRadius;
+      pills.forEach((pill) => Body.scale(pill, scale, scale));
+      buttonRadius = newButtonRadius;
+    }
 
     width = newWidth;
     height = newHeight;

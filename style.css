@@ -77,14 +77,14 @@ html, body {
 
 .header-center p {
   margin: 0;
-  font-size: clamp(0.58rem, 1.1vw, 1.45rem);
+  font-size: clamp(0.8rem, 1.1vw, 1.45rem);
   font-weight: 300;
   line-height: 1.15;
 }
 
 .header-center h1 {
   margin: 0.42rem 0 0;
-  font-size: clamp(1.5rem, 4.15vw, 5rem);
+  font-size: clamp(2rem, 5vw, 6rem);
   font-weight: 300;
   line-height: 0.95;
   letter-spacing: -0.055em;
@@ -95,7 +95,7 @@ html, body {
   width: 100%;
   max-width: 76rem;
   margin: 0.8rem auto 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.35;
 }
@@ -140,14 +140,14 @@ html, body {
   }
 
   .header-center h1 {
-    font-size: clamp(1rem, 5vw, 2rem);
+    font-size: clamp(1rem, 8vw, 2rem);
     white-space: normal;
   }
 
   .header-center .header-subline {
     max-width: 34rem;
     margin-top: 0.55rem;
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     line-height: 1.3;
   }
 }
